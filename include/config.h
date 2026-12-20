@@ -1,5 +1,8 @@
 #pragma once
 
+#include <cstring>
+#include <Arduino.h>
+
 enum DeviceState {
     STARTING,
     HOSTING_HOTSPOT,
@@ -55,35 +58,34 @@ namespace Config {
     constexpr float MOTOR_ACCELERATION= 70.0f;
     constexpr long MOTOR_DIRECTION = 1;
 
-    constexpr size_t AUDIO_HTTP_SAMPLE_RATE = 44100;
-    constexpr size_t AUDIO_HTTP_READ_BUF_SIZE = 2048;
-    constexpr size_t AUDIO_HTTP_URL_MAX_LEN = 256;
-    constexpr size_t AUDIO_HTTP_CHANNELS = 1;
-    constexpr size_t AUDIO_HTTP_BITS_PER_SAMPLE = 16;
-    constexpr size_t AUDIO_HTTP_JITTER_BUF_BYTES = 32768; // ~170-340 ms depending on mono/stereo
     constexpr size_t AUDIO_HTTP_PREBUFFER_THRESHOLD = 12288; // Start feeding I2S once buffered
     constexpr int32_t AUDIO_HTTP_GAIN_SHIFT     = 15;
     constexpr int32_t AUDIO_HTTP_GAIN_UNITY_Q15 = 32768;
-    constexpr float   AUDIO_HTTP_DEFAULT_VOLUME = 0.15f;
-    constexpr float   AUDIO_HTTP_VOLUME_MULTIPLIER = 0.01f;
 
-    constexpr const char* AUDIO_BT_DEVICE_NAME = "Groovetag BT";
-    constexpr uint32_t    AUDIO_BT_SAMPLE_RATE = 44100;
-    constexpr uint8_t     AUDIO_BT_CHANNELS = 2;          // A2DP PCM is 16-bit stereo
-    constexpr uint8_t     AUDIO_BT_BITS_PER_SAMPLE = 16;
+    constexpr const char* DEVICE_NAME = "Groovetag BT";
+    constexpr uint32_t    AUDIO_SAMPLE_RATE = 44100;
+    constexpr size_t      AUDIO_HTTP_READ_BUF_SIZE = 2048;
+    constexpr size_t      AUDIO_URL_MAX_LEN = 256;
+    constexpr uint8_t     AUDIO_CHANNELS = 1;          // A2DP PCM is 16-bit stereo
+    constexpr uint8_t     AUDIO_BITS_PER_SAMPLE = 16;
+
     constexpr size_t      AUDIO_BT_JITTER_BUF_BYTES = 24576; // Keep modest on no-PSRAM ESP32 alongside BT stack
-    constexpr size_t      AUDIO_BT_PREBUFFER_THRESHOLD = 8192; // Start feeding I2S once buffered
-    constexpr size_t      AUDIO_BT_WORK_BUF_SIZE = 1024;
-    constexpr size_t      AUDIO_BT_I2S_BUF_SIZE = 512;
-    constexpr int         AUDIO_BT_I2S_BUF_COUNT = 8;
-    constexpr int32_t     AUDIO_BT_GAIN_SHIFT = 15;
-    constexpr int32_t     AUDIO_BT_GAIN_UNITY_Q15 = 32768;
-    constexpr float       AUDIO_BT_DEFAULT_VOLUME = 0.15f;
-    constexpr float       AUDIO_BT_VOLUME_MULTIPLIER = 0.01f;
-    constexpr uint32_t    AUDIO_BT_TASK_STACK = 6144;
-    constexpr UBaseType_t AUDIO_BT_TASK_PRIORITY = 5;
-    constexpr BaseType_t  AUDIO_BT_TASK_CORE = 1;
-    constexpr bool        AUDIO_BT_AUTO_RECONNECT = false;
+    constexpr size_t      AUDIO_HTTP_JITTER_BUF_BYTES = 32768; // ~170-340 ms depending on mono/stereo
+
+    constexpr size_t AUDIO_HTTP_PREBUFFER_THRESHOLD = 12288;
+    constexpr size_t      AUDIO_BT_PREBUFFER_THRESHOLD = 8192;
+
+    constexpr size_t      AUDIO_REBUFFER_THRESHOLD = 8192; // Start feeding I2S once buffered
+    constexpr size_t      AUDIO_WORK_BUF_SIZE = 1024;
+    constexpr size_t      AUDIO_I2S_BUF_SIZE = 512;
+    constexpr int         AUDIO_I2S_BUF_COUNT = 8;
+    constexpr int32_t     AUDIO_GAIN_SHIFT = 15;
+    constexpr int32_t     AUDIO_GAIN_UNITY_Q15 = 32768;
+    constexpr float       AUDIO_DEFAULT_VOLUME = 0.15f;
+    constexpr float       AUDIO_VOLUME_MULTIPLIER = 0.01f;
+
+    constexpr uint32_t    AUDIO_TASK_STACK = 6144;
+    constexpr bool        AUDIO_AUTO_RECONNECT = false;
 
     constexpr uint32_t NFC_REPEAT_INTERVAL_MS = 500;
     constexpr uint32_t NFC_HEADER_LENGTH = 2;
@@ -101,8 +103,11 @@ namespace Config {
     constexpr long NETWORK_WIFI_RECONNECT_INTERVAL = 10000;
     constexpr long NETWORK_MQTT_SEARCH_INTERVAL = 2000;
     constexpr const char* NETWORK_MQTT_TOPIC = "groovetag/cmd";
+    constexpr const char* NETWORK_MQTT_TOPIC_RECIEVE = "groovetag/dev";
     constexpr long NETWORK_MQTT_VOLUME_INTERVAL = 100; // Time to wait before sending volume update, else network is spammed with updates (overload)
     constexpr float NETWORK_MQTT_VOLUME_MAX_STEPS = 0.05f; // volume interval can make it that when you rotate a lot, the steps get large so it jumps from 0 to 50% f.e. , this is the max step afterwhich it still sends a update (1.0f = 100%) 
+
+    static const byte NETWORK_DNS_PORT = 53;
 
     constexpr int EEPROM_SIZE = 2048; // reserve bytes in FLASH
 

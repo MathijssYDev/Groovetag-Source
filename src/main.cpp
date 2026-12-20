@@ -3,7 +3,8 @@
 #include "esp_log.h"
 
 #include "hardware.h"
-#include "networkmanager.h"
+#include "networking.h"
+#include "bluetooth.h"
 #include "flash.h"
 
 // NetworkMan network_manager;
@@ -24,6 +25,7 @@ bool is_hosting_ap = false;
 int32_t current_playing_nfc_code = -1;
 bool nfc_updates_ready = false;
 
+bool bluetooth_is_enabled = false;
 
 static void sendNFCCode(int selected_code_) {
     if (selected_code_ == -1) {
